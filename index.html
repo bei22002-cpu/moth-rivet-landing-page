@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 John Beimfohr. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the Saturday repair table</title>
+  <style>
+    :root { --bg:#f7f1e6; --ink:#1c1915; --muted:#5c564c; --accent:#b5442a; --card:#fffdf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Georgia, serif; background:var(--bg); color:var(--ink); }
+    main { max-width: 720px; margin: 0 auto; padding: 2.2rem 1.2rem 3rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; margin: 0 0 0.8rem; }
+    p { font-size: 1.12rem; line-height: 1.5; }
+    .muted { color: var(--muted); }
+    form { background: var(--card); border: 1px solid #e2d6c4; border-radius: 16px; padding: 1rem; margin-top: 1.4rem; }
+    label { display:block; margin: 0.6rem 0 0.25rem; }
+    input { width:100%; padding:0.65rem; border:1px solid #d8cbb8; border-radius:8px; font: inherit; }
+    button { margin-top: 0.9rem; width:100%; border:0; border-radius:10px; padding:0.8rem; background:var(--accent); color:#fff; font: inherit; cursor:pointer; }
+    .ok { display:none; margin-top: 0.8rem; color:#2d6a4f; }
+    ul { padding-left: 1.1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="muted">Moth & Rivet · one Saturday a month</p>
+    <h1>Bring a torn bag or a loose button. Leave with it mended.</h1>
+    <p>The Saturday repair table is a free two-hour session at the fictional shop Moth & Rivet. A volunteer shows the stitch; you do the repair. The only action on this page is to reserve a seat.</p>
+    <ul>
+      <li>Next table: Saturday, 17 January, 10:00–12:00</li>
+      <li>Eight seats, tools provided, no experience needed</li>
+      <li>This form stores the reservation in this browser only</li>
+    </ul>
+    <form id="form">
+      <label for="name">Name</label>
+      <input id="name" required placeholder="Juniper Hale">
+      <label for="item">What are you bringing?</label>
+      <input id="item" required placeholder="Canvas tote with a split seam">
+      <button type="submit">Reserve a seat</button>
+      <p class="ok" id="ok">Seat reserved on this device. See you at the table.</p>
+    </form>
+  </main>
+  <script>
+    const KEY = "repair-table-seat";
+    const form = document.getElementById("form");
+    const ok = document.getElementById("ok");
+    const saved = localStorage.getItem(KEY);
+    if (saved) ok.style.display = "block";
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      localStorage.setItem(KEY, JSON.stringify({
+        name: document.getElementById("name").value,
+        item: document.getElementById("item").value
+      }));
+      ok.style.display = "block";
+    });
+  </script>
+</body>
+</html>
